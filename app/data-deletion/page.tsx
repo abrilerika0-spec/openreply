@@ -1,47 +1,68 @@
 import type { Metadata } from "next";
-import LegalShell from "@/components/legal-shell";
+import LegalPageEs, {
+  LEGAL_EMAIL,
+  LEGAL_INSTAGRAM,
+  LEGAL_OWNER,
+  LegalSection,
+} from "@/components/legal-page-es";
 
 export const metadata: Metadata = {
-  title: "Data Deletion - OpenReply",
+  title: `Eliminación de datos - ${LEGAL_OWNER}`,
   description:
-    "How OpenReply customers can disconnect Instagram and request account or campaign data deletion.",
+    "Cómo pedir que se borren tus datos de los mensajes automáticos de la Dra. Erika Abril.",
 };
 
 export default function DataDeletionPage() {
   return (
-    <LegalShell
-      title="Data Deletion"
-      description="Use this page for Meta App Review and customer requests about removing OpenReply account, workspace, Instagram, and campaign data."
-      updatedAt="May 24, 2026"
+    <LegalPageEs
+      title="Eliminación de datos"
+      description={`Cómo pedir que se borren los datos guardados cuando recibiste mensajes automáticos de ${LEGAL_INSTAGRAM}.`}
     >
-      <section>
-        <h2 className="text-xl font-bold text-white">Disconnect Instagram</h2>
-        <p className="mt-3">
-          Sign in, open Settings, and select Disconnect. This removes the stored
-          Instagram connection token and stops campaigns from sending private
-          replies for that workspace.
+      <LegalSection title="Cómo pedir el borrado">
+        <ol className="list-decimal space-y-1 pl-6">
+          <li>
+            Escribe a{" "}
+            <a
+              className="underline"
+              href={`mailto:${LEGAL_EMAIL}?subject=Eliminación%20de%20datos`}
+            >
+              {LEGAL_EMAIL}
+            </a>{" "}
+            con el asunto <strong>&quot;Eliminación de datos&quot;</strong>.
+          </li>
+          <li>Indica tu nombre de usuario de Instagram.</li>
+          <li>
+            Si hace falta confirmar que la cuenta es tuya, te pediremos que
+            envíes un mensaje directo desde esa cuenta.
+          </li>
+        </ol>
+        <p>
+          Tu solicitud se atenderá en un máximo de 15 días hábiles y recibirás
+          una confirmación cuando los datos se hayan borrado.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2 className="text-xl font-bold text-white">Delete Workspace Data</h2>
-        <p className="mt-3">
-          To delete workspace, campaign, log, webhook, billing reference, and
-          operational diagnostic data, contact support from the email address
-          used to sign in. Include the workspace name and the Instagram username
-          connected to the workspace.
+      <LegalSection title="Qué se borra">
+        <p>
+          Tu usuario e identificador de Instagram, los comentarios y mensajes
+          registrados y los clics asociados a tu cuenta.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2 className="text-xl font-bold text-white">Verification</h2>
-        <p className="mt-3">
-          We may ask you to verify control of the email address or connected
-          business account before deleting data. Deletion requests are processed
-          as quickly as practical unless retention is required for legal,
-          billing, fraud prevention, or security reasons.
+      <LegalSection title="Lo que gestionas desde Instagram">
+        <p>
+          Tus comentarios públicos y la conversación que ves en tu bandeja de
+          Instagram están en Instagram. Puedes borrarlos tú misma o tú mismo
+          desde la aplicación.
         </p>
-      </section>
-    </LegalShell>
+      </LegalSection>
+
+      <LegalSection title="Borrado automático">
+        <p>
+          Aunque no lo pidas, los datos se eliminan 12 meses después de tu
+          última interacción con la cuenta.
+        </p>
+      </LegalSection>
+    </LegalPageEs>
   );
 }

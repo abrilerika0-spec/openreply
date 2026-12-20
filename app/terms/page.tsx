@@ -1,55 +1,97 @@
 import type { Metadata } from "next";
-import LegalShell from "@/components/legal-shell";
+import LegalPageEs, {
+  LEGAL_EMAIL,
+  LEGAL_INSTAGRAM,
+  LEGAL_OWNER,
+  LegalSection,
+} from "@/components/legal-page-es";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - OpenReply",
+  title: `Condiciones de uso - ${LEGAL_OWNER}`,
   description:
-    "Terms for using OpenReply's Instagram comment-to-DM campaign software.",
+    "Condiciones de los mensajes automáticos de la cuenta de Instagram de la Dra. Erika Abril.",
 };
 
 export default function TermsPage() {
   return (
-    <LegalShell
-      title="Terms of Service"
-      description="These terms define acceptable use for OpenReply's hosted Instagram comment-to-DM campaign service."
-      updatedAt="May 24, 2026"
+    <LegalPageEs
+      title="Condiciones de uso"
+      description={`Estas condiciones se aplican a los mensajes automáticos que envía ${LEGAL_INSTAGRAM} cuando pides un recurso comentando una palabra clave, escribiendo por mensaje directo o respondiendo una historia.`}
     >
-      <section>
-        <h2 className="text-xl font-bold text-white">Authorized Use</h2>
-        <p className="mt-3">
-          You may use OpenReply only with Instagram professional accounts you
-          own or are authorized to manage. You are responsible for the campaigns,
-          keywords, links, and messages you configure.
+      <LegalSection title="Qué es este servicio">
+        <p>
+          Es un sistema de mensajes automáticos que te envía por mensaje
+          directo el recurso que pediste: una guía, un enlace o información
+          general sobre salud, nutrición y bienestar.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2 className="text-xl font-bold text-white">Platform Compliance</h2>
-        <p className="mt-3">
-          You agree to follow Meta Platform Terms, Instagram policies, applicable
-          messaging rules, privacy laws, advertising rules, and anti-spam laws.
-          OpenReply may rate-limit, pause, or disable campaigns that create
-          compliance, abuse, security, or deliverability risk.
+      <LegalSection title="No es una consulta médica">
+        <p>
+          El contenido es informativo y educativo, de carácter general. Recibir
+          estos mensajes no crea una relación médico-paciente. Para recibir
+          indicaciones adaptadas a tu caso necesitas una valoración
+          profesional.
         </p>
-      </section>
+      </LegalSection>
 
-      <section>
-        <h2 className="text-xl font-bold text-white">Availability</h2>
-        <p className="mt-3">
-          OpenReply depends on third-party platforms including Meta, email,
-          hosting, database, and queue providers. We work to operate the
-          service reliably, but uninterrupted availability is not guaranteed.
-        </p>
-      </section>
+      <LegalSection title="Cómo funciona">
+        <ul className="list-disc space-y-1 pl-6">
+          <li>Cada solicitud recibe un mensaje automático.</li>
+          <li>
+            Algunos recursos pueden pedirte que sigas la cuenta antes de
+            enviarte el enlace.
+          </li>
+          <li>
+            Puedes recibir un mensaje de seguimiento relacionado con lo que
+            pediste.
+          </li>
+        </ul>
+      </LegalSection>
 
-      <section>
-        <h2 className="text-xl font-bold text-white">Open-Source Core</h2>
-        <p className="mt-3">
-          The public repository is MIT licensed. Hosted SaaS infrastructure,
-          managed support, agency workflows, analytics, reports, and other paid
-          service features may be provided separately from the open-source core.
+      <LegalSection title="Disponibilidad">
+        <p>
+          El servicio depende de Instagram y de otros proveedores tecnológicos.
+          Los mensajes pueden retrasarse o no llegar por límites o fallos de
+          esas plataformas. No se garantiza un funcionamiento ininterrumpido.
         </p>
-      </section>
-    </LegalShell>
+      </LegalSection>
+
+      <LegalSection title="Enlaces y recursos">
+        <p>
+          Los recursos enviados son para tu uso personal. No está permitido
+          venderlos ni distribuirlos como propios. Los enlaces a sitios de
+          terceros se rigen por las condiciones de esos sitios.
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Dejar de recibir mensajes">
+        <p>
+          Si no quieres recibir más mensajes, respóndelo por mensaje directo o
+          escribe a {LEGAL_EMAIL}. También puedes pedir que se borren tus
+          datos desde la página de{" "}
+          <a className="underline" href="/data-deletion">
+            eliminación de datos
+          </a>
+          .
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Datos personales">
+        <p>
+          El tratamiento de tus datos se explica en la{" "}
+          <a className="underline" href="/privacy">
+            política de privacidad
+          </a>
+          .
+        </p>
+      </LegalSection>
+
+      <LegalSection title="Ley aplicable">
+        <p>
+          Estas condiciones se rigen por las leyes de la República de Colombia.
+        </p>
+      </LegalSection>
+    </LegalPageEs>
   );
 }
